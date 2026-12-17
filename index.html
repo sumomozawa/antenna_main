@@ -5686,7 +5686,7 @@
             </select>
           </div>
           <div class="field">
-            <label><span data-tip="TV背面＝電源部を TV1 の背面に設置&#10;外部＝屋外コンセント近くにOPBOX(WB-DM)を設置し、中に電源部を入れる&#10;  [2分配器使用] 増幅器アウト→(FA)→2分配器WP SP2CW→壁→宅内分配器&#10;                 電源部→S5CFB→2分配器WPの電流通過ポートへ接続&#10;  [IN/OUT直結] 増幅器アウト→電源部IN→電源部OUT→壁→宅内分配器（2分配器なし）&#10;分配器直下＝宅内側で分配器の前（信号経路上）に電源部を設置&#10;  増幅器アウト→壁→電源部→宅内分配器">電源部位置</span></label>
+            <label><span data-tip="TV背面＝電源部を TV1 の背面に設置&#10;外部＝屋外コンセント近くにOPBOX(WB-DM)を設置し、中に電源部を入れる&#10;  [屋外2分配・屋外3分配] 増幅器アウト→分配器WP→壁→宅内分配器&#10;                 電源部→S5CFB→分配器WPの電流通過ポートへ接続&#10;  [IN/OUT直結] 増幅器アウト→電源部IN→電源部OUT→壁→宅内分配器（分配器なし）&#10;分配器直下＝宅内側で分配器の前（信号経路上）に電源部を設置&#10;  増幅器アウト→壁→電源部→宅内分配器">電源部位置</span></label>
             <select id="power_pos">
               <option value="tv_back">TV背面</option>
               <option value="outside">外部（屋外コンセント・ボックス内）</option>
@@ -5695,9 +5695,10 @@
             </select>
           </div>
           <div class="field power-outside-only">
-            <label><span data-tip="2分配器使用（メイン）＝増幅器アウト→2分配器WP→壁、電源部→S5CFB→2分配器WPの電流通過ポート&#10;電源部IN/OUT直結＝2分配器を使用せず、増幅器アウト→電源部IN→電源部OUT→壁（BOX内の電源部が信号経路を兼ねる）">電源部接続</span></label>
+            <label><span data-tip="屋外2分配・屋外3分配＝増幅器アウト→分配器WP→壁、電源部→S5CFB→分配器WPの電流通過ポート&#10;屋外3分配では残りの1口を「別系統へ」と表示します。&#10;電源部IN/OUT直結＝分配器を使用せず、増幅器アウト→電源部IN→電源部OUT→壁（BOX内の電源部が信号経路を兼ねる）">電源部接続</span></label>
             <select id="ext_power_conn">
-              <option value="splitter_2">2分配器使用（メイン）</option>
+              <option value="splitter_2">屋外2分配（SP2CW）</option>
+              <option value="splitter_3">屋外3分配（SP3CW）</option>
               <option value="direct">電源部IN/OUT直結</option>
             </select>
           </div>
@@ -5792,7 +5793,7 @@
             </select>
           </div>
           <div class="field fa-sp-only">
-            <label><span data-tip="FA接続部（保安器台のところ）に分配器が入る現場で選びます。&#10;1口は今までどおり 壁→宅内分配器 へ、残りは「別系統へ」として図面に出します。&#10;「既設2分配器（流用）」＝保安器の所にもとからある2分配器につなぐとき。&#10;　図面は黒（既設）で出て、FA（中継）は出ません。材料費も取付費も乗りません。&#10;※ 外部電源（2分配器使用）のときは、そこに2分配器WPが入るのでこの欄は出ません。">FA接続部の分配</span></label>
+            <label><span data-tip="FA接続部（保安器台のところ）に分配器が入る現場で選びます。&#10;1口は今までどおり 壁→宅内分配器 へ、残りは「別系統へ」として図面に出します。&#10;「既設2分配器（流用）」＝保安器の所にもとからある2分配器につなぐとき。&#10;　図面は黒（既設）で出て、FA（中継）は出ません。材料費も取付費も乗りません。&#10;※ 外部電源のときは、電源部接続で選ぶためこの欄は出ません。">FA接続部の分配</span></label>
             <select id="fa_splitter">
               <option value="no">なし</option>
               <option value="exist_2sp">既設2分配器（流用・費用なし）</option>
@@ -5850,7 +5851,7 @@
             <label>増幅器→次</label>
             <input type="number" id="cable_amp_next_len" value="10" min="0" step="0.5">
           </div>
-          <div style="font-size:10px;color:#555;margin:-4px 0 4px 108px;">増幅器/衛星MX→壁/FA/2分配器WP</div>
+          <div style="font-size:10px;color:#555;margin:-4px 0 4px 108px;">増幅器/衛星MX→壁/FA/分配器WP/電源部</div>
           <div class="field">
             <label>宅内新規</label>
             <input type="number" id="cable_indoor_new" value="2" min="0" step="0.5">
@@ -6977,7 +6978,7 @@ async function lsRestoreFromIdb(){
 const APP_NAME_SHORT = "メイン";
 /* 版は「増えていくだけの通し番号」。日付だと新旧が分かりにくいため。
    現場入力アプリと同じ番号体系で、番号が小さいほうが古い。 */
-const APP_VERSION = "185";
+const APP_VERSION = "186";
 /* ============================================================
    ★日時の表示は、必ずこの端末の時刻で★
    保存している日時は世界時のISO文字列（…T01:03:00.000Z）。これを文字のまま
@@ -7602,7 +7603,7 @@ const FA_SP_EXISTING = "exist_2sp";
      spExisting … その分配器はもとからある物（既設の流用）＝お金には出さない
      after … 分配器を「FAの後ろ」に置く（FA中継と2段になる）
      any … FA接続部に何かある（＝宅内への引込を fa_indoor グループで見る）
-   ※ 外部電源のときは、そこに 2分配器WP／電源部 が入るのでどちらも作らない。 */
+   ※ 外部電源のときは、そこに 分配器WP／電源部 が入るのでどちらも作らない。 */
 function faPointOf(useFa, powerPos, faSplitter, faSplitterPos){
   const outside = powerPos === "outside";
   const sp    = (!outside && faSplitter && faSplitter !== "no") ? faSplitter : "";
@@ -7612,7 +7613,16 @@ function faPointOf(useFa, powerPos, faSplitter, faSplitterPos){
   return { fa, sp, spExisting, after, any: !!(fa || sp) };
 }
 
+// 電源部接続の分配器はアンテナ側の外部分配とは別。古い戸別は従来どおり2分配。
+function extPowerSplitter(conn){
+  if(conn === "direct") return null;
+  return conn === "splitter_3"
+    ? { id:"sp_3cw", name:"3分配器WP", model:"SP3CW", count:3 }
+    : { id:"sp_2cw", name:"2分配器WP", model:"SP2CW", count:2 };
+}
+
 function buildBOM(input, qtyOverridesOpt) {
+  const powerSp = input.power_pos === "outside" ? extPowerSplitter(input.ext_power_conn) : null;
   const items = [];
   /* アパート（集合住宅）の文脈。戸建てでは APT_ON=false になり、以降の分岐は全部素通り。
      建物に1つしか要らない物（アンテナ・マスト・増幅器・外部ケーブル・共用部ボックス・
@@ -7801,7 +7811,8 @@ function buildBOM(input, qtyOverridesOpt) {
     }
     if(input.cable_amp_next_len > 0 && !anyWireForcedExisting(
         "amp_to_wpsp","amp_to_pwbox","out_to_fa","out_to_wall")){
-      addCableSplit("cable_amp_next_len", input.cable_amp_next_len, "増幅器→次段(壁/FA/2分配器WP)");
+      addCableSplit("cable_amp_next_len", input.cable_amp_next_len,
+        powerSp && powerSp.count === 3 ? "増幅器→次段(3分配器WP)" : "増幅器→次段(壁/FA/2分配器WP)");
     }
     // 旧 cable_new_len は後方互換（通常0）
     if(input.cable_new_len > 0){
@@ -7877,7 +7888,6 @@ function buildBOM(input, qtyOverridesOpt) {
   //     （下の「アパートの電源まわり」で BPS6W・2ZA2030・WK1512K を計上する）
   if(input.power_pos === "outside" && (!APT_ON || (APT_COMMON && APT_REP))){
     APT_SCOPE_BUILDING = APT_COMMON;
-    const isDirectConn = input.ext_power_conn === "direct";
     if(APT_COMMON){
       add(aptBoxPartsId(input.apt_units), 1, { note:"共用部ボックス（" + input.apt_units + "世帯）電源部・分配器収納" });
     } else {
@@ -7886,16 +7896,15 @@ function buildBOM(input, qtyOverridesOpt) {
     if(input.cable_vvf_len > 0 && !wireForcedExisting("ext_vvf")){
       add("cable_vvf", input.cable_vvf_len, { note:"外部電源 コンセント→ボックス" });
     }
-    if(!isDirectConn){
-      add("sp_2cw", 1, { note:"外部電源用 FA接続部近く（電流通過）" });
+    if(powerSp){
+      add(powerSp.id, 1, { note:"外部電源用 FA接続部近く（電流通過）" });
     }
     if(input.cable_s5cfb_power > 0){
-      // 2分配器使用時は ext_s5cfb、IN/OUT直結時は pwbox_to_wall
-      const s5wire = isDirectConn ? "pwbox_to_wall" : "ext_s5cfb";
+      const s5wire = powerSp ? "ext_s5cfb" : "pwbox_to_wall";
       if(!wireForcedExisting(s5wire)){
-        const s5note = isDirectConn
-          ? "外部電源 電源部OUT→壁(IN/OUT直結)"
-          : "外部電源 電源部→2分配器WP";
+        const s5note = powerSp
+          ? "外部電源 電源部→" + powerSp.name
+          : "外部電源 電源部OUT→壁(IN/OUT直結)";
         add("cable_s5cfb", input.cable_s5cfb_power, { note: s5note });
       }
     }
@@ -8586,7 +8595,7 @@ function syncBomQtyToInput(item, qty){
       return setInp(item.cableSeg, qty + other);
     }
     if(note.indexOf("50CH系統") === 0) return setInp("cable_ch50_len", qty);
-    if(note.indexOf("外部電源 電源部→2分配器WP") === 0) return setInp("cable_s5cfb_power", qty);
+    if(/^外部電源 電源部→[23]分配器WP/.test(note)) return setInp("cable_s5cfb_power", qty);
     // BS系統（自動5m）、屋外その他などは同期対象外
     return false;
   }
@@ -10137,7 +10146,7 @@ function renderDiagram(input){
 
     // FA接続部（保安器台のところ）。ここに分配器が入る現場があるので、
     // 「FA中継だけ」「分配器だけ（FAの代わり）」「FA中継→分配器（FAの後ろ）」を出し分ける。
-    // 外部電源のときは、この場所に 2分配器WP／電源部 が入るのでどちらも作らない。
+    // 外部電源のときは、この場所に 分配器WP／電源部 が入るのでどちらも作らない。
     const faPt = faPointOf(input.use_fa, input.power_pos, input.fa_splitter, input.fa_splitter_pos);
     if(faPt.fa){
       // 分配器を後ろに置くときは2段に積むので、FAを少し上へ寄せる
@@ -10190,24 +10199,30 @@ function renderDiagram(input){
   }
 
   // ========== 外部電源（power_pos === "outside"時のみ）==========
-  // [2分配器使用] 外部コンセント → VVF → ボックス(電源部) → S5CFB → 2分配器WP電流通過ポート
-  //               増幅器/FA アウト → 2分配器WP IN → 2分配器WP OUT → 壁 → 宅内分配器
+  // [屋外2・3分配] 外部コンセント → VVF → ボックス(電源部) → S5CFB → 分配器WP電流通過ポート
+  //                増幅器アウト → 分配器WP → 壁 → 宅内分配器
   // [IN/OUT直結] 外部コンセント → VVF → ボックス(電源部)
-  //              増幅器/FA アウト → 電源部 IN → 電源部 OUT → 壁 → 宅内分配器（2分配器なし）
-  let outPower2Sp = null;
+  //              増幅器/FA アウト → 電源部 IN → 電源部 OUT → 壁 → 宅内分配器（分配器なし）
+  let outPowerSp = null;
   let outPowerBox = null;
   let outConsent = null;
   if(input.power_pos === "outside"){
-    const isDirectConn = input.ext_power_conn === "direct";
-    if(!isDirectConn){
-      // 2分配器WP：toplabelを使わずノードラベル2行で情報を集約
+    const powerSp = extPowerSplitter(input.ext_power_conn);
+    if(powerSp){
+      // 以前動かした位置を保つため、2分配・3分配とも従来の nodeKey を使う。
       // 衛星MXとの間に「増幅器アウト」ラベル分の余白を確保するため y=515 に配置
-      outPower2Sp = mkNode(svg, ampX, 515, ampW, 50,
-        "2分配器WP SP2CW\n(電流通過)",
-        { id:"sp_2cw", existing: false,
-          inputId:"outer_splitter", editTitle:"外部電源用 2分配器WP",
+      outPowerSp = mkNode(svg, ampX, 515, ampW, 50,
+        powerSp.name + " " + powerSp.model + "\n(電流通過)",
+        { id:powerSp.id, existing: false,
+          inputId:"ext_power_conn", editTitle:"電源部接続",
           nodeKey:"out_power_2sp" });
-      // BOX 電源部 - 2分配器WPの真下
+      if(powerSp.count === 3){
+        // 宅内・電源部以外の1口は、FA接続部と同じく別系統として示す。
+        const port = outPowerSp.left;
+        mkWire(svg, [port, { x:port.x - 50, y:port.y }], { existing:true, dash:true });
+        mkLabel(svg, port.x - 46, port.y - 6, "別系統へ", "wire-label");
+      }
+      // BOX 電源部 - 分配器WPの真下
       const boxLabel = input.box_consent
         ? "OPBOX WB-DM\n電源部+WK1512K\n(BOX内コンセント)"
         : "OPBOX\nWB-DM\n電源部";
@@ -10230,18 +10245,18 @@ function renderDiagram(input){
       mkLabel(svg, outConsent.top.x - 80, vvfMidY + 3, "VVF" + vvfLen, "wire-label");
       mkLabel(svg, outConsent.top.x - 80, vvfMidY + 14, "電源線", "wire-label");
 
-      // S5CFB: BOX → 2分配器WP の電流通過ポート（下側）
+      // S5CFB: BOX → 分配器WP の電流通過ポート（下側）
       mkWire(svg, [
         outPowerBox.top,
-        { x: outPowerBox.top.x, y: outPower2Sp.bottom.y }
+        { x: outPowerBox.top.x, y: outPowerSp.bottom.y }
       ], { existing: false, wireKey:"ext_s5cfb" });
       const s5pwLen = input.cable_s5cfb_power > 0 ? " " + input.cable_s5cfb_power + "m" : "";
-      const s5pwMidY = (outPowerBox.top.y + outPower2Sp.bottom.y) / 2;
-      mkLabel(svg, outPowerBox.top.x - 80, s5pwMidY + 3, "S5CFB" + s5pwLen, "wire-label");
-      mkLabel(svg, outPowerBox.top.x - 80, s5pwMidY + 14, "電源+信号", "wire-label");
+      const s5pwMidY = (outPowerBox.top.y + outPowerSp.bottom.y) / 2;
+      mkLabel(svg, outPowerBox.top.x - 104, s5pwMidY + 3, "S5CFB" + s5pwLen, "wire-label");
+      mkLabel(svg, outPowerBox.top.x - 104, s5pwMidY + 14, "電源+信号", "wire-label");
     } else {
-      // IN/OUT直結：2分配器を使わず、電源部が信号経路を兼ねる
-      // BOXを2分配器WPの位置に配置してインライン接続
+      // IN/OUT直結：分配器を使わず、電源部が信号経路を兼ねる
+      // BOXを分配器WPの位置に配置してインライン接続
       const boxLabel = input.box_consent
         ? "OPBOX WB-DM\n電源部 IN/OUT直結\n+WK1512K"
         : "OPBOX WB-DM\n電源部\nIN/OUT直結";
@@ -10660,28 +10675,28 @@ function renderDiagram(input){
   }
 
   // --- (衛星MX or 増幅器) → FA → 壁 → 分配器 / または → 壁 → 分配器 ---
-  if(outPower2Sp){
-    // 外部電源(2分配器使用)：増幅器(or衛星MX) → 2分配器WP(上から入力) → 壁 → 分配器
-    // ※ FA中継は外部電源時は作成されず、2分配器WPが役目を兼ねる
+  if(outPowerSp){
+    // 外部電源(分配器使用)：増幅器(or衛星MX) → 分配器WP(上から入力) → 壁 → 分配器
+    // ※ FA中継は外部電源時は作成されず、分配器WPが役目を兼ねる
     mkWire(svg, [
       postAmpOut,
-      outPower2Sp.top
+      outPowerSp.top
     ], { existing: false, wireKey:"amp_to_wpsp" });
     mkLabel(svg, postAmpOut.x + 6, postAmpOut.y + 10, "増幅器アウト" + (input.cable_amp_next_len > 0 ? " " + input.cable_amp_next_len + "m" : ""), "wire-label");
-    // 2分配器WP OUT(右) → 壁 → 分配器
+    // 分配器WP OUT(右) → 壁 → 分配器
     mkWire(svg, [
-      outPower2Sp.right,
-      { x: boundaryX - 5, y: outPower2Sp.right.y }
+      outPowerSp.right,
+      { x: boundaryX - 5, y: outPowerSp.right.y }
     ], { existing: outerExist, wireKey:"wpsp_to_wall" });
     mkWire(svg, [
-      { x: boundaryX - 5, y: outPower2Sp.right.y },
+      { x: boundaryX - 5, y: outPowerSp.right.y },
       { x: boundaryX + 5, y: spNode.left.y },
       spNode.left
     ], { existing: false, wireKey:"wall_to_sp" });
-    mkLabel(svg, boundaryX + 10, outPower2Sp.right.y - 4, "壁抜け", "wire-label");
+    mkLabel(svg, boundaryX + 10, outPowerSp.right.y - 4, "壁抜け", "wire-label");
   } else if(input.power_pos === "outside" && outPowerBox){
     // 外部電源(IN/OUT直結)：増幅器(or衛星MX) → 電源部IN(BOX top) → 電源部OUT(BOX right) → 壁 → 分配器
-    // ※ 2分配器を使用しない。BOX内の電源部が信号経路を兼ねる。
+    // ※ 分配器を使用しない。BOX内の電源部が信号経路を兼ねる。
     mkWire(svg, [
       postAmpOut,
       outPowerBox.top
@@ -12595,7 +12610,7 @@ function rebuild(){
   document.querySelectorAll(".power-outside-only").forEach(el => {
     el.style.display = STATE.input.power_pos === "outside" ? "" : "none";
   });
-  // FA接続部の分配器：外部電源時はそこに2分配器WP/電源部が入るので出さない。
+  // FA接続部の分配器：外部電源時はそこに分配器WP/電源部が入るので出さない。
   // 位置（FAの代わり/後ろ）は、分配器を選んでいてFA中継も使うときだけ意味がある。
   {
     const faSpOn = STATE.input.fa_splitter && STATE.input.fa_splitter !== "no";
@@ -13576,6 +13591,7 @@ function fixLegacyTvRooms(s){
    鍵が無いときだけ既定へ戻す（渡された中身そのものには足さない＝行のデータに鍵を増やさない）。
    欄を足した版では、ここに1行足すこと。 */
 const LATER_ADDED_FIELDS = {
+  ext_power_conn: "splitter_2", // 接続方法のない戸別を開いたら屋外2分配に戻す
   antenna_stations: "",   // 版174: 主アンテナで受ける局（いつもどおり）
   line_booster_pos: "",   // 版174: ラインブースターの場所（HPFの下）
   line_booster_46: "no"   // 版160: 46CH(三沢局)系統のラインブースター
@@ -28001,8 +28017,9 @@ function renderChosho(){
     near_splitter: "分配器直下",
     other: "その他"
   }[inp.power_pos] || "―";
+  const powerSp = extPowerSplitter(inp.ext_power_conn);
   const powerPosFull = inp.power_pos === "outside"
-    ? powerPosLabel + "：" + (inp.ext_power_conn === "direct" ? "電源部IN/OUT直結（2分配器なし）" : "2分配器使用")
+    ? powerPosLabel + "：" + (powerSp ? powerSp.count + "分配器使用" : "電源部IN/OUT直結（分配器なし）")
     : (inp.power_pos === "near_splitter"
         ? powerPosLabel + "：宅内側 分配器の前に設置"
         : powerPosLabel);
