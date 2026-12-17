@@ -10252,8 +10252,8 @@ function renderDiagram(input){
       ], { existing: false, wireKey:"ext_s5cfb" });
       const s5pwLen = input.cable_s5cfb_power > 0 ? " " + input.cable_s5cfb_power + "m" : "";
       const s5pwMidY = (outPowerBox.top.y + outPowerSp.bottom.y) / 2;
-      mkLabel(svg, outPowerBox.top.x - 80, s5pwMidY + 3, "S5CFB" + s5pwLen, "wire-label");
-      mkLabel(svg, outPowerBox.top.x - 80, s5pwMidY + 14, "電源+信号", "wire-label");
+      mkLabel(svg, outPowerBox.top.x - 104, s5pwMidY + 3, "S5CFB" + s5pwLen, "wire-label");
+      mkLabel(svg, outPowerBox.top.x - 104, s5pwMidY + 14, "電源+信号", "wire-label");
     } else {
       // IN/OUT直結：分配器を使わず、電源部が信号経路を兼ねる
       // BOXを分配器WPの位置に配置してインライン接続
